@@ -1,43 +1,62 @@
-class Main {
-    static String[] getO() {
-        return new String[]{
-            " ***** ",
-            "*     *",
-            "*     *",
-            "*     *",
-            "*     *",
-            "*     *",
-            " ***** "
-        };
+import java.util.*;
+class CharacterPattern {
+    private char character;
+    private String[] pattern;
+    public CharacterPattern(char character, String[] pattern) {
+        this.character = character;
+        this.pattern = pattern;
     }
-    static String[] getP() {
-        return new String[]{
-            "****** ",
-            "*     *",
-            "*     *",
-            "****** ",
-            "*      ",
-            "*      ",
-            "*      "
-        };
+    public char getCharacter() {
+        return character;
     }
-    static String[] getS() {
-        return new String[]{
-            " ***** ",
-            "*      ",
-            "*      ",
-            " ***** ",
-            "      *",
-            "      *",
-            " ***** "
-        };
+    public String[] getPattern() {
+        return pattern;
     }
+}
+
+public class Main {
+
     public static void main(String[] args) {
-        String[] O = getO();
-        String[] P = getP();
-        String[] S = getS();
-        for (int i = 0; i < O.length; i++) {
-            System.out.println(O[i] + "   " + P[i] + "   " + S[i]);
+        Map<Character, CharacterPattern> patternMap = new HashMap<>();
+
+        patternMap.put('O', new CharacterPattern('O', new String[]{
+                " ***** ",
+                "*     *",
+                "*     *",
+                "*     *",
+                "*     *",
+                "*     *",
+                " ***** "
+        }));
+
+        patternMap.put('P', new CharacterPattern('P', new String[]{
+                "****** ",
+                "*     *",
+                "*     *",
+                "****** ",
+                "*      ",
+                "*      ",
+                "*      "
+        }));
+
+        patternMap.put('S', new CharacterPattern('S', new String[]{
+                " ***** ",
+                "*      ",
+                "*      ",
+                " ***** ",
+                "      *",
+                "      *",
+                " ***** "
+        }));
+        String word = "OOPS";
+        for (int row = 0; row < 7; row++) {
+            for (char c : word.toCharArray()) {
+                CharacterPattern cp = patternMap.get(c);
+                if (cp != null) {
+                    System.out.print(cp.getPattern()[row] + "   ");
+                }
+            }
+            System.out.println();
         }
     }
 }
