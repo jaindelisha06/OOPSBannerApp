@@ -1,25 +1,25 @@
-class Main {
-    public static void main(String[]args){
-      
-
-
-     String[] oopsBanner = {
-            String.join(" ", "  *** ", "   *** ", " ****** ", " ***** "),
-            String.join(" ", " ** **", " **  **", " **  **", "** "),
-            String.join(" ", "**   **", "**   **", "**  **", "** "),
-            String.join(" ", "**   **", "**   **", "**  **", "** "),
-            String.join(" ", "**   **", "**   **", "****** ", "  *** "),
-            String.join(" ", "**   **", "**   **", "** ", "        ** "),
-            String.join(" ", "**   **", "**   **", "** ", "        ** "),
-            String.join(" ", " ** ** ", " ** ** ", "** ", "        ** "),
-            String.join(" ", "  *** ", "   *** ", "** ", "     ***** ")
+class main {
+    
+    public static void main(String[] args){
+     String[] oopsBannerLines = {
+            String.join("", "  *** ", "    *** ", "   ****** ", "  ***** "),
+            String.join("", "**   ** ", "**   ** "," **  ** ", " ** "),
+            String.join("", "**   **", " **   **", "  **  ** ", "** "),
+            String.join("", "**   **", " **   **", "  **  ** ", "** "),
+            String.join("", "**   **", " **   **", "  ****** ", "  *** "),
+            String.join("", "**   **", " **   **", "  ** ", "         ** "),
+            String.join("", "**   **", " **   **", "  ** ", "         ** "),
+            String.join("", "**   ** ", "**   ** "," ** ", "         ** "),
+            String.join("", "  *** ", "    *** ",  "   ** ", "     ***** ")
         };
 
-        
-        for (String line : oopsBanner) {
+        // 4: Enhanced For Loop
+        for (String line : oopsBannerLines) {
             System.out.println(line);
         }
     }
 }
+      
+
     
 
